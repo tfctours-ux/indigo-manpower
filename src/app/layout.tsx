@@ -5,7 +5,6 @@ import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
-import { LoadingScreen } from "@/components/ui/LoadingScreen";
 import { WhatsAppButton } from "@/components/ui/WhatsAppButton";
 import { dmSans, playfairDisplay } from "@/lib/fonts";
 import "./globals.css";
@@ -189,9 +188,6 @@ export default function RootLayout({
           enableSystem={false}
           disableTransitionOnChange={false}
         >
-          {/* Loading splash */}
-          <LoadingScreen />
-
           {/* Skip nav for accessibility */}
           <a
             href="#main-content"

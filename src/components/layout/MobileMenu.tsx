@@ -2,11 +2,13 @@
 
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
+import type { Variants } from "framer-motion";
 import { ChevronRight, Mail, MessageCircle, Phone, Plane, X } from "lucide-react";
 import { BrandLogo } from "@/components/layout/BrandLogo";
 import { CountryFlag } from "@/components/layout/CountryFlag";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { Button } from "@/components/ui/Button";
+import { editorialEase } from "@/lib/animations";
 import { companyInfo, countriesServed, navigationLinks } from "@/lib/constants";
 
 interface MobileMenuProps {
@@ -14,17 +16,17 @@ interface MobileMenuProps {
   onClose: () => void;
 }
 
-const menuVariants = {
+const menuVariants: Variants = {
   closed: { x: "100%", opacity: 0 },
   open: { x: 0, opacity: 1 },
 };
 
-const itemVariants = {
+const itemVariants: Variants = {
   closed: { opacity: 0, x: 20 },
   open: (i: number) => ({
     opacity: 1,
     x: 0,
-    transition: { delay: 0.08 + i * 0.055, duration: 0.38, ease: [0.22, 1, 0.36, 1] },
+    transition: { delay: 0.08 + i * 0.055, duration: 0.38, ease: editorialEase },
   }),
 };
 
@@ -50,7 +52,7 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
             initial="closed"
             animate="open"
             exit="closed"
-            transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.38, ease: editorialEase }}
             id="mobile-navigation"
             role="dialog"
             aria-modal="true"
